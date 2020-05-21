@@ -60,7 +60,7 @@ Source: `otree_redwood.models.DecisionGroup`
 
 DecisionGroup watches for changes on the ``decisions`` channel and sends
 updates to the group on the ``group_decisions`` channel. This works in
-with the :ref:`redwood-decision` component.
+with the [redwood-decision](./Webcomponents#redwood-decision) component.
 
 Click [here](https://docs.google.com/presentation/d/e/2PACX-1vTuBNob_ZpgkYT64AEW33sLQEq9aA2Tk_RfYA0yfJfEWUpSW6Ysu2Og5911_aIFb0I6x8Ixw4V6dAGn/embed?start=false&loop=false&delayms=6000000&slide=id.p) to view a slideshow detailing the way this system works.
 
