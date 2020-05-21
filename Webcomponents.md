@@ -11,22 +11,15 @@ otree-redwood has several webcomponents focused around communicated with the
 oTree server over a WebSocket.
 
 To use a webcomponent, you first import it in your HTML page. Components are
-packaged as HTML files in one of oTree's static folders. You can use the static
-tag to reference the component from an oTree template.
+packaged as javascript files in one of oTree's static folders.
 
 Once imported, you can drop the component into your page like any other HTML
 tag.
 
 ```django
   <head>
-    <!-- Required for some browsers that don't fully support webcomponents -->
-    <script
-      src="{% static "bower_components/webcomponentsjs/webcomponents-lite.min.js" %}">
-    </script>
     <!-- Import the component -->
-    <link
-      rel="import"
-      href="{% static "webcomponents/redwood-period/redwood-period.html" %}">
+    <script type="module" src="/static/otree-redwood/src/redwood-period/redwood-period.js"></script>
   </head>
 
   <body>
@@ -45,6 +38,8 @@ variables makes it possible to test your JavaScript in a more isolated way than
 running a full experiment.
 `<otree-constants>` requires you to use a special template to instantiate all of its fields.
 All this means is that any template that uses otree-redwood should inherit from `otree_redwood/Page.html`.
+
+**Path:** `/static/otree-redwood/src/otree-constants/otree-constants.js`
 
 **Properties:**
 * `group` -
@@ -72,6 +67,8 @@ is a singleton - if you put multiple `<redwood-events>` on a single page there
 will still only be one socket opened.
 `<redwood-events>` has some facilities for displaying connection status and
 ping if the `oTree._debug` variable is set in the oTree constants.
+
+**Path:** `/static/otree-redwood/src/redwood-events/redwood-events.js`
 
 **Methods:**
 * `send(channel, value)` - Send a message to the server.
@@ -124,6 +121,8 @@ ordersChan.addEventListener('event', function(event) {
 });
 ```
 
+**Path:** `/static/otree-redwood/src/redwood-channel/redwood-channel.js`
+
 **Properties:**
 * `channel` - Channel to send/receive messages on.
 
@@ -140,6 +139,8 @@ redwood-decision
 each player can set. The decision variable can be a number, boolean, string,
 or even an Object. At any given point in time each player only has one value
 for their decision forming a set of decisions for the group.
+
+**Path:** `/static/otree-redwood/src/redwood-decision/redwood-decision.js`
 
 **Properties:**
 * `initialDecision` - Initial decision the player starts with.
@@ -162,6 +163,8 @@ redwood-decision-bot
 
 `<redwood-decision-bot>` is useful for testing - it attempts to play by updating its decision using gradient ascent on a given payoff function. It is automatically enabled when oTree is in debug mode. When enabled, it adds a small UI that allows configuration of its playing strategy.
 
+**Path:** `/static/otree-redwood/src/redwood-decision-bot/redwood-decision-bot.js`
+
 **Properties:**
 * `payoffFunction(myDecision, otherDecision)` - The payoff function that the bot uses to make decisions.
 
@@ -171,6 +174,8 @@ redwood-period
 `<redwood-period>` listens for period-start and period-end events on the
 "state" channel. When the `period-end` event is seen, it automatically moves
 players on to the next oTree page.
+
+**Path:** `/static/otree-redwood/src/redwood-period/redwood-period.js`
 
 **Properties:**
 * `running` - true after the period_start message has been received and before the period_end message has been received.
@@ -185,3 +190,5 @@ redwood-debug
 `<redwood-debug>` is a utility for testing - it can fetch Events from previous
 sessions from the oTree server and replay these events back to the
 `<redwood-events>` component.
+
+**Path:** `/static/otree-redwood/src/redwood-debug/redwood-debug.js`
