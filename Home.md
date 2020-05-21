@@ -12,31 +12,17 @@ otree-redwood includes two parts:
 1. Server-side Python modules let the experimenter control how player input is collected and broadcast amongst a group.
 2. Client-side Javascript modules to integrate websocket events into existing user interfaces.
 
-otree-redwood is being developed on GitHub. The core branch is maintained by
-the LEEPS Lab at https://github.com/Leeps-Lab/otree-redwood.
+LEEPS Lab has used otree-redwood to create several experiments:
 
-Development is in progress on 3 experiments using otree-redwood:
-
-* :ref:`GeneralBimatrix`
-* :ref:`StochasticBimatrix`
-* :ref:`ImperfectMonitoring`
+* [General Bimatrix](../Examples#general-bimatrix)
+* [Stochastic Bimatrix](../Examples#stochastic-bimatrix)
+* [Imperfect Monitoring](../Examples#imperfect-monitoring)
 
 Contents:
 =========
 
-.. toctree::
-   :maxdepth: 2
-
-   getting_started.rst
-   concepts.rst
-   groups.rst
-   webcomponents.rst
-   examples.rst
-   modules.rst
-
-Indices and tables
-------------------
-
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`
+* [Getting Started](../Getting-Started)
+* [Concepts](../Concepts)
+* [Examples](../Examples)
+* [Groups](../Groups)
+* [Webcomponents](../Webcomponents)
