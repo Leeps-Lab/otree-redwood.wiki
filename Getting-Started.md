@@ -72,7 +72,7 @@ otree startapp my_experiment
 7. Use the otree-redwood classes in your experiment's models.py file:
 
 Instead of extending otree.api.BaseGroup, your Group class extends one of the
-otree-redwood Groups - :ref:`BaseGroup` or :ref:`DecisionGroup`.
+otree-redwood Groups - [BaseGroup](./Groups#basegroup) or [DecisionGroup](./Groups#decisiongroup).
 Your Group class needs a ``period_length`` function.  This is similar to oTree's
 ``timeout_seconds`` variable. When the period timer expires players will be
 automatically moved to the next page.
