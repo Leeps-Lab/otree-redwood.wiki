@@ -4,8 +4,6 @@ Getting Started
 Gotchas
 -------
 
-* otree-redwood currently only works with python3 and Google Chrome. We have long term plans to add support for other browsers, but for now only google chrome will work correctly
-
 * Redwood has not been tested on Windows. There's no reason it shouldn't work, but you may have some troubles, particularly with the virtual environment
 
   * Consider using the Windows Subsystem for Linux. This will give you an Ubuntu-like environment on Windows and may make installation easier. You can find instructions for that on the Microsoft website [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
