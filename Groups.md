@@ -1,7 +1,7 @@
 Groups
 ======
 
-Base Group
+BaseGroup
 ----------
 
 Source: `otree_redwood.models.Group`
