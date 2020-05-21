@@ -14,15 +14,15 @@ otree-redwood includes two parts:
 
 LEEPS Lab has used otree-redwood to create several experiments:
 
-* [General Bimatrix](../Examples#general-bimatrix)
-* [Stochastic Bimatrix](../Examples#stochastic-bimatrix)
-* [Imperfect Monitoring](../Examples#imperfect-monitoring)
+* [General Bimatrix](./Examples#general-bimatrix)
+* [Stochastic Bimatrix](./Examples#stochastic-bimatrix)
+* [Imperfect Monitoring](./Examples#imperfect-monitoring)
 
 Contents:
 =========
 
-* [Getting Started](../Getting-Started)
-* [Concepts](../Concepts)
-* [Examples](../Examples)
-* [Groups](../Groups)
-* [Webcomponents](../Webcomponents)
+* [Getting Started](./Getting-Started)
+* [Concepts](./Concepts)
+* [Examples](./Examples)
+* [Groups](./Groups)
+* [Webcomponents](./Webcomponents)
