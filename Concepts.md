@@ -1,12 +1,10 @@
-.. _concepts:
-
 Concepts
 ========
 
 Group
 -----
 
-:ref:`Groups` are the main unit of organization in otree-redwood. You extend one of
+[Groups](./Groups) are the main unit of organization in otree-redwood. You extend one of
 the group classes with your group behavior.
 
 All the otree-redwood Groups extend ``otree.api.BaseGroup``, which is the
@@ -16,7 +14,7 @@ a few extra methods to deal with events coming from the Players.
 WebSocket
 ---------
 
-otree-redwood has JavaScript libraries to automatically connect a `WebSocket <https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API>`_
+otree-redwood has JavaScript libraries to automatically connect a [WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
 to the oTree server. The WebSocket lets you send messages to and from the
 oTree server without reloading the page. Generally, WebSocket messages should
 take 10-200 milliseconds to go between the page and the server. This puts
@@ -40,7 +38,7 @@ ContinuousDecisionGroup uses 3 channels - ``state``, ``decisions``, and
 WebComponent
 ------------
 
-otree-redwood JavaScript libraries are packages as `WebComponents <https://www.webcomponents.org/introduction>`_.
+otree-redwood JavaScript libraries are packaged as [WebComponents](https://www.webcomponents.org/introduction), built using the [Polymer.js](https://polymer-library.polymer-project.org/3.0/docs/devguide/feature-overview) library.
 WebComponents contain HTML, JavaScript, and CSS in a single importable package.
 This makes it easy to drop otree-redwood into the pages of your existing oTree
 experiments.
