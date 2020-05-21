@@ -22,19 +22,19 @@ class Group(RedwoodGroup):
 
 **Methods:**
 
-* `send(self, channel, payload)` - broadcasts a ``payload`` on a given ``channel`` to all members
+* `send(self, channel, payload)` - Broadcasts a ``payload`` on a given ``channel`` to all members
 of the group.
 
-* `period_length(self)` - The ``period_length`` method must return a number of seconds. This
+* `period_length(self)` - This method must return a number of seconds. This
 is analogous to [timeout_seconds](http://otree.readthedocs.io/en/latest/timeouts.html#timeouts) in an oTree page. The difference is
 that periods are synchronized with the players in the group - The period will
 not start until all players have connected to the page.
 
-* `when_all_players_ready(self)` - called when all players have connected to the page.
+* `when_all_players_ready(self)` - Called when all players have connected to the page.
 The period starts immediately after the function returns. You can override this
 function to perform initialization and setup of the group.
 
-* when_player_disconnects(self, player) - called when a player disconnects before the period
+* `when_player_disconnects(self, player)` - Called when a player disconnects before the period
 has ended. Generally this means the player closed their browser window or
 turned off their machine. You can override this function to implement behavior
 like pausing the period and notifying group members.
@@ -57,7 +57,8 @@ class Group(DecisionGroup):
 ```
 
 **Methods:**
-* `num_subperiods(self)` - The ``num_subperiods`` function can return an integer or None. If ``num_subperiods``
+
+* `num_subperiods(self)` - This method can return an integer or None. If ``num_subperiods``
 returns something other than None, each period will
 be divided into ``num_subperiods`` intervals of length ``period_length /
 num_subperiods`` seconds. Each sub-period the current ``group_decisions`` gets
@@ -68,9 +69,9 @@ period. By default, ``num_subperiods`` returns None and this behavior is disable
 
 **Properties:**
 
-* `group_decisions` - contains a dictionary mapping a participant code to their
+* `group_decisions` - Contains a dictionary mapping a participant code to their
 current decision value.
 
-* `subperiod_group_decisions` - contains a dictionary mapping a participant code
+* `subperiod_group_decisions` - Contains a dictionary mapping a participant code
 to their decision value in the most recent subperiod. This field is only set when
 ``num_subperiods`` is used and subperiod behavior is enabled.
