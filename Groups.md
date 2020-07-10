@@ -11,8 +11,7 @@ By default it uses a ``period_length`` function you implement to set a timer
 that will auto-advance subjects similar to oTree's ``timeout_seconds``
 variable.
 
-You probably don't want to extend this class directly - instead you can
-extend [DecisionGroup](#decisiongroup).
+Most use cases for redwood will probably work better with [DecisionGroup](#decisiongroup), though BaseGroup can be useful for experiments based around message passing such as markets or chats.
 
 ```python
 from otree_redwood.models import Group as RedwoodGroup
@@ -38,6 +37,14 @@ function to perform initialization and setup of the group.
 has ended. Generally this means the player closed their browser window or
 turned off their machine. You can override this function to implement behavior
 like pausing the period and notifying group members.
+
+* `get_start_time(self)` - returns a [datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime-objects) object representing the time that the period started. If the period hasn't started yet, returns `None` instead.
+
+* `get_end_time(self)` - returns a [datetime.datetime](https://docs.python.org/3/library/datetime.html#datetime-objects) object representing the time that the period ended. If the period hasn't ended yet, returns `None` instead. Also will always return `None` if `period_length` is not set.
+
+**Properties:**
+
+* `events` - This property is a Django [Manager](https://docs.djangoproject.com/en/3.0/topics/db/managers/#django.db.models.Manager) which allows retrieval of all redwood Event models associated with this group. This allows you to retrieve all the messages sent inside a group. If you're using `DecisionGroup` then it usually makes more sense to use `DecisionGroup.get_group_decisions_events`, as then you don't have to worry about database queries.
 
 DecisionGroup
 -------------
@@ -66,6 +73,8 @@ copied into the ``subperiod_group_decisions``. Effectively this means the
 players can only make decisions at the boundary of every sub-period. E.g. if
 there are 12 sub-periods, players make 12 decisions during the course of the
 period. By default, ``num_subperiods`` returns None and this behavior is disabled.
+
+* `get_group_decisions_events(self)` - This method returns a list of redwood Event models which give the complete history decision history of this group. This list contains Event objects sorted by `timestamp`, where each Event's `value` was the value of `self.group_decisions` at that time.
 
 **Properties:**
 
