@@ -44,7 +44,7 @@ like pausing the period and notifying group members.
 
 **Properties:**
 
-* `events` - This property is a Django [Manager](https://docs.djangoproject.com/en/3.0/topics/db/managers/#django.db.models.Manager) which allows retrieval of all redwood Event models associated with this group. This allows you to retrieve all the messages sent inside a group. If you're using `DecisionGroup` then it usually makes more sense to use `DecisionGroup.get_group_decisions_events`, as then you don't have to worry about database queries.
+* `events` - This property is a Django [Manager](https://docs.djangoproject.com/en/3.0/topics/db/managers/#django.db.models.Manager) which allows retrieval of all redwood `Event` models associated with this group. This allows you to retrieve all the messages sent inside a group. If you're using `DecisionGroup` then it usually makes more sense to use `DecisionGroup.get_group_decisions_events`, as then you don't have to worry about database queries. For more information about redwood `Event`s, see [Output](./Output).
 
 DecisionGroup
 -------------
@@ -74,7 +74,7 @@ players can only make decisions at the boundary of every sub-period. E.g. if
 there are 12 sub-periods, players make 12 decisions during the course of the
 period. By default, ``num_subperiods`` returns None and this behavior is disabled.
 
-* `get_group_decisions_events(self)` - This method returns a list of redwood Event models which give the complete history decision history of this group. This list contains Event objects sorted by `timestamp`, where each Event's `value` was the value of `self.group_decisions` at that time.
+* `get_group_decisions_events(self)` - This method returns a list of redwood Event models which give the complete history decision history of this group. This list contains Event objects sorted by `timestamp`, where each Event's `value` was the value of `self.group_decisions` at that time. For more information about redwood `Event`s, see [Output](./Output).
 
 **Properties:**
 
